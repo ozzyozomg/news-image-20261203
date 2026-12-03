@@ -1,34 +1,39 @@
 #!/usr/bin/env python3
-"""make.fun entry program for the 3 December 2026 world-news front page.
+"""Entry program: world-news front page for Thursday 3 December 2026.
 
-The entry image (entry.png) sits next to this script. The program copies
-those fixed bytes to /output/entry.png, so every run yields an identical
-file (deterministic output, no network, no randomness).
+The finished front page lives beside this script as entry.png. Running
+the program copies those exact bytes to /output/entry.png, so the
+output never changes between runs: no network, no randomness, no
+clock reads.
 """
+
 import os
 import shutil
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, "entry.png")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_PATH = os.path.join(SCRIPT_DIR, "entry.png")
+OUTPUT_DIR = "/output"
+OUTPUT_NAME = "entry.png"
+
+
+def place_image():
+    """Copy the bundled front page into the output directory."""
+    if not os.path.isfile(IMAGE_PATH):
+        sys.stderr.write("missing bundled image: %s\n" % IMAGE_PATH)
+        return 1
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    destination = os.path.join(OUTPUT_DIR, OUTPUT_NAME)
+    shutil.copyfile(IMAGE_PATH, destination)
+    return 0
 
 
 def main():
-    if not os.path.isfile(SOURCE):
-        print("entry image not found: " + SOURCE, file=sys.stderr)
-        return 1
-    out_dir = "/output"
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        target = os.path.join(out_dir, "entry.png")
-        shutil.copyfile(SOURCE, target)
-    except OSError:
-        out_dir = os.path.join(os.getcwd(), "output")
-        os.makedirs(out_dir, exist_ok=True)
-        target = os.path.join(out_dir, "entry.png")
-        shutil.copyfile(SOURCE, target)
-    print("wrote {} ({} bytes)".format(target, os.path.getsize(target)))
-    return 0
+    status = place_image()
+    if status == 0:
+        size = os.path.getsize(os.path.join(OUTPUT_DIR, OUTPUT_NAME))
+        print("entry.png written (%d bytes)" % size)
+    return status
 
 
 if __name__ == "__main__":
