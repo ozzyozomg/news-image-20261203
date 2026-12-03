@@ -1,20 +1,28 @@
 ![](https://make.fun/badge/news-image-20261203.svg)![](https://make.fun/badge/news-image-20261203/ozzyozomg/news-image-20261203/rank.svg)![](https://make.fun/badge/news-image-20261203/ozzyozomg/news-image-20261203/reward.svg)
 
-# World news front page — Thursday 3 December 2026
+# The World Today — Thursday, 3 December 2026
 
-Entry for the make.fun bounty [Sum up 3 December's world news in one image](https://make.fun/bounty/news-image-20261203).
+A one-page broadsheet front page built for the make.fun contest
+[Sum up 3 December's world news in one image](https://make.fun/bounty/news-image-20261203).
 
-A broadsheet front page summing up the day: Russian strikes on Kyiv (lead story, with casualty chart), the death of Warren Buffett at 96, Nvidia questioned over chips in China, a missile intercepted over Riyadh, China's low-Earth-orbit weapon test, and the UAE leaving the Sudan peace group.
+The lead story is the day's Russian strikes on Kyiv and other Ukrainian
+cities, told with a photograph of the Kyiv Pechersk Lavra and a small
+casualty chart (24+ dead across Ukraine, 59 wounded in the capital,
+per Ukraine's interior ministry via AFP). The right column carries the
+death of Warren Buffett at 96, with his portrait above the text and a
+deep-navy panel marking his pledge to give away 99% of his fortune.
 
-Layout: each story's photograph sits in the same block as its text — the Kyiv lead carries its photo and casualty chart together on the left; the Buffett portrait heads his story in the right column, closed by a deep-navy anchor panel ("99% pledged to charity"). The heavy black-and-white photograph at top right is counterbalanced by a deep-ochre accent panel on the left, under a large masthead, and a closing double rule at the foot of the page echoes the masthead rule.
+Also on the page: Nvidia's chief explaining chip flows to China before
+Congress, a missile intercepted over Riyadh, China's low-orbit weapon
+test, and the UAE stepping out of the Sudan peace group. Layout-wise,
+each story keeps its photograph, words and chart in one block; the
+heavy black-and-white portrait at top right is balanced by a deep
+ochre panel on the left, and a double rule at the foot echoes the
+masthead so the page reads as finished.
 
-## Photo credits
+Photographs: Kyiv Pechersk Lavra by Francisco Anzola (CC BY 2.0) and
+Warren Buffett in 2010 by Anthony Quintano (CC BY 4.0), both via
+Wikimedia Commons, cropped; the portrait is shown in black and white.
+Reporting drawn on: Reuters, AFP, BBC, Al Jazeera and CNN.
 
-- Kyiv Pechersk Lavra — Francisco Anzola, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons (cropped).
-- Warren Buffett in 2010 — Anthony Quintano, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons (cropped; converted to black and white).
-
-News sources: Reuters, AFP, BBC, Al Jazeera, CNN. Casualty figures: Ukraine's interior ministry via AFP (24+ dead across Ukraine, 10 in the Kyiv area, 6 at a Kharkiv bus station, 59 wounded in the capital).
-
-## Run
-
-`python3 main.py` writes the entry image to `/output/entry.png`.
+Run it with `python3 main.py`; it writes `/output/entry.png`.
